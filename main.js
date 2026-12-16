@@ -1,143 +1,119 @@
-(function () {
-  const html = document.documentElement;
-  html.classList.add('js');
-
-  let lenis = null;
-  if (window.Lenis) { lenis = new Lenis({ duration: 1.1, smoothWheel: true }); window.lenis = lenis; }
-
-  const header = document.querySelector('.site-header');
-  const parallax = [...document.querySelectorAll('[data-parallax]')];
-
-  function frame(t) {
+/* Wåges Security v2: lugna reveals, mjuk scroll, hero-parallax, mobilmeny. */
+(function(){
+  var lenis = null;
+  if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    window.lenis = lenis;
+  }
+  /* hero-bildspel: tre bilder, 7 s per bild, paus, staplar som fylls, parallax på aktiv bild */
+  var hero = document.querySelector('.hero');
+  var slides = hero ? [].slice.call(hero.querySelectorAll('.hero-slide')) : [];
+  var texter = hero ? [].slice.call(hero.querySelectorAll('.hero-slidetext')) : [];
+  var prickar = hero ? [].slice.call(hero.querySelectorAll('.hero-prick')) : [];
+  var paus = hero ? hero.querySelector('.hero-paus') : null;
+  var aktiv = 0, pausad = false, start = 0, DUR = 7000;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function visa(i){
+    aktiv = (i + slides.length) % slides.length;
+    slides.forEach(function(s, k){ s.classList.toggle('aktiv', k === aktiv); });
+    texter.forEach(function(s, k){ s.classList.toggle('aktiv', k === aktiv); });
+    prickar.forEach(function(p, k){ p.classList.toggle('aktiv', k === aktiv); p.classList.toggle('klar', k < aktiv); p.style.setProperty('--p', 0); });
+    start = performance.now();
+  }
+  prickar.forEach(function(p){ p.addEventListener('click', function(){ visa(parseInt(p.getAttribute('data-i'), 10)); }); });
+  if (paus) paus.addEventListener('click', function(){
+    pausad = !pausad; paus.setAttribute('aria-pressed', pausad ? 'true' : 'false');
+    paus.setAttribute('aria-label', pausad ? 'Spela bildspelet' : 'Pausa bildspelet');
+    if (!pausad) start = performance.now() - (parseFloat(prickar[aktiv].style.getPropertyValue('--p')) || 0) * DUR;
+  });
+  if (hero) hero.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') visa(aktiv + 1); if (e.key === 'ArrowLeft') visa(aktiv - 1); });
+  var sx = null;
+  if (hero) { hero.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive: true});
+    hero.addEventListener('touchend', function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) visa(aktiv + (dx < 0 ? 1 : -1)); sx = null; }, {passive: true}); }
+  var synlig = true;
+  document.addEventListener('visibilitychange', function(){ synlig = !document.hidden; if (synlig) start = performance.now(); });
+  start = performance.now();
+  function frame(t){
     if (lenis) lenis.raf(t);
-    const y = window.scrollY;
-    if (header) header.classList.toggle('scrolled', y > 30);
-    for (const el of parallax) {
-      const r = el.parentElement.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > window.innerHeight) continue;
-      el.style.transform = 'translateY(' + ((r.top) * -parseFloat(el.dataset.parallax)).toFixed(1) + 'px)';
+    if (hero && slides.length) {
+      var y = window.scrollY, h = hero.offsetHeight;
+      if (y < h && !reduced) slides[aktiv].style.transform = 'translate3d(0,' + (y * 0.18).toFixed(1) + 'px,0)';
+      if (!pausad && synlig && slides.length > 1) {
+        var p = (t - start) / DUR;
+        if (p >= 1) visa(aktiv + 1); else if (prickar[aktiv]) prickar[aktiv].style.setProperty('--p', p.toFixed(3));
+      }
     }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
-  /* Mobilmeny */
-  const burger = document.querySelector('.burger');
-  const menu = document.getElementById('mobileMenu');
-  function closeMenu() { html.classList.remove('menu-open'); burger && burger.setAttribute('aria-expanded', 'false'); if (lenis) lenis.start(); }
-  if (burger && menu) {
-    burger.addEventListener('click', () => {
-      const open = html.classList.toggle('menu-open');
-      burger.setAttribute('aria-expanded', String(open));
-      if (lenis) open ? lenis.stop() : lenis.start();
-    });
-    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.r').forEach(function(el){ io.observe(el); });
 
-  /* Ankarlänkar */
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href').slice(1);
-      const target = id && document.getElementById(id);
-      if (!target) return;
-      e.preventDefault();
-      closeMenu();
-      const offset = -(header ? header.offsetHeight : 0);
-      if (lenis) lenis.scrollTo(target, { offset }); else target.scrollIntoView({ behavior: 'smooth' });
+  var mk = document.querySelector('.meny-knapp'), mm = document.querySelector('.mobilmeny');
+  if (mk && mm) {
+    mk.addEventListener('click', function(){
+      var open = mm.classList.toggle('oppen');
+      document.body.classList.toggle('meny-oppen', open);
+      mk.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mm.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ mm.classList.remove('oppen'); document.body.classList.remove('meny-oppen'); }); });
+  }
+})();
+
+/* skyddsnivåväljaren: Kniv och Stick → KSV, Skott → P9, Kombinerat → C.P.E Diamond */
+(function(){
+  var V = {
+    kniv: { kicker: 'Kniv- och stickskydd', namn: 'KSV kniv- och stickskyddsväst', text: 'Svensk väst framtagen för snitt, stick och hugg med vassa eller spetsiga föremål. Stoppar även hagelskott på nära håll.', bild: 'media/prod-ksv.jpg', alt: 'KSV kniv- och stickskyddsväst', pris: '4 995 kr', kop: 'https://www.wages.se/webb-shop/skyddsvastar/ksv-kniv-stickskydds-vast',
+      fakta: [['Skyddar mot', '25 J hugg, stick och skärvåld, hagelskott'], ['Standard', 'EN ISO 14876-2'], ['Vikt', 'ca 1,20 kg'], ['Garanti', 'Följer västen']] },
+    stick: { kicker: 'Stickskydd', namn: 'KSV kniv- och stickskyddsväst', text: 'Skyddar hjärta, lungor, lever, mjälte, njurar och ryggrad mot stick och hugg. Ficka för RPS stålplatta klass C ingår.', bild: 'media/prod-ksv.jpg', alt: 'KSV kniv- och stickskyddsväst', pris: '4 995 kr', kop: 'https://www.wages.se/webb-shop/skyddsvastar/ksv-kniv-stickskydds-vast',
+      fakta: [['Skyddar mot', '25 J stick och hugg, 25 J är mer än en människa förmår'], ['Standard', 'EN ISO 14876-2'], ['Vikt', 'ca 1,20 kg'], ['Ingår', 'Dry-Tech-tröja, ficka för stålplatta']] },
+    skott: { kicker: 'Skottskydd', namn: 'Skyddsväst P9 NIJ IIIA', text: 'Mjuk, lätt och formbar väst för skott- och knivskydd med låg profil. Rekommenderas för sin låga vikt och extra traumaskydd för hjärta och ryggrad.', bild: 'media/prod-p9.jpg', alt: 'Skyddsväst P9 NIJ IIIA', pris: 'Från 8 445 kr', kop: 'https://www.wages.se/webb-shop/skyddsvastar/skyddsvast-p9',
+      fakta: [['Skyddar mot', '9 mm ammunition (ej 39B), 25 J kniv- och stickvåld'], ['Nivå', 'NIJ IIIA'], ['Material', 'Dyneema'], ['Vikt', '0,90 kg']] },
+    kombinerat: { kicker: 'Kombinerat skydd', namn: 'C.P.E Diamond med Outlast-fodral', text: 'Certifierad skottsäker väst med hög skyddsnivå i 360 grader runt kroppens vitala organ. Utvecklad för polis, väktare och ordningsvakt.', bild: 'media/prod-cpe-diamond.jpg', alt: 'C.P.E Diamond med Outlast-fodral', pris: '8 995 kr', kop: 'cpe-diamond.html',
+      fakta: [['Skyddar mot', '9 x 19 mm helmantlad, .44 Magnum, stick, skär, kanyler'], ['Skyddsklass', 'RPS 1 (HG1A), med tilläggsplatta även 39B'], ['Material', 'Dyneema SB71, 14 lager'], ['Garanti', 'Följer västen']] }
+  };
+  var knappar = document.querySelectorAll('.valjare-knappar button');
+  if (!knappar.length) return;
+  var img = document.getElementById('valjare-img');
+  function byt(n){
+    var d = V[n]; if (!d) return;
+    knappar.forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-niva') === n ? 'true' : 'false'); });
+    img.classList.add('byter');
+    setTimeout(function(){ img.src = d.bild; img.alt = d.alt; img.classList.remove('byter'); }, 220);
+    document.getElementById('valjare-kicker').textContent = d.kicker;
+    document.getElementById('valjare-namn').textContent = d.namn;
+    document.getElementById('valjare-text').textContent = d.text;
+    document.getElementById('valjare-pris').textContent = d.pris;
+    var kop = document.getElementById('valjare-kop'); kop.href = d.kop;
+    kop.textContent = d.kop.indexOf('http') === 0 ? 'Köp i webbutiken' : 'Se produkten';
+    if (d.kop.indexOf('http') === 0) { kop.target = '_blank'; kop.rel = 'noopener'; } else { kop.removeAttribute('target'); kop.removeAttribute('rel'); }
+    var dl = document.getElementById('valjare-dl'); dl.innerHTML = '';
+    d.fakta.forEach(function(f){ var div = document.createElement('div'); var dt = document.createElement('dt'); dt.textContent = f[0]; var dd = document.createElement('dd'); dd.textContent = f[1]; div.appendChild(dt); div.appendChild(dd); dl.appendChild(div); });
+  }
+  knappar.forEach(function(b){ b.addEventListener('click', function(){ byt(b.getAttribute('data-niva')); }); });
+  window.wagesByt = byt;
+})();
+
+/* produktsida: galleri och storleksval, samt tack-rad efter skickat formulär */
+(function(){
+  var stor = document.getElementById('galleri-stor');
+  if (stor) document.querySelectorAll('.galleri-rad button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.galleri-rad button').forEach(function(x){ x.classList.remove('aktiv'); }); b.classList.add('aktiv');
+      stor.classList.add('byter'); setTimeout(function(){ stor.src = b.getAttribute('data-src'); stor.alt = b.getAttribute('data-alt'); stor.classList.remove('byter'); }, 200);
     });
   });
-
-  /* Reveal */
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  /* Hero-entré, efter typsnitten */
-  const heroTitle = document.querySelector('.hero-title');
-  const heroFades = [...document.querySelectorAll('.hero-fade')];
-  const start = () => {
-    if (heroTitle) heroTitle.classList.add('in');
-    heroFades.forEach((el, i) => { el.style.transitionDelay = (0.35 + i * 0.12) + 's'; el.classList.add('in'); });
-  };
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
-  setTimeout(start, 1800);
-
-  /* Skyddsnivå-väljaren. Alla uppgifter från wages.se. */
-  const levels = {
-    kniv: {
-      kicker: 'Knivskydd', name: 'KSV kniv- och stickskyddsväst', level: 'Skyddsnivå: kniv och stick',
-      img: 'media/vest-ksv.png', alt: 'KSV kniv- och stickskyddsväst',
-      copy: 'Svensk kvalitetsväst framtagen för att skydda mot snitt, stick och direkta hugg med vassa eller spetsiga föremål. En av kundernas favoriter.',
-      spec: [['Skyddar mot', '25 joule hugg, stick och skärvåld, mer än en människa förmår'], ['Godkänd enligt', 'EN ISO 14876-2'], ['Vikt', 'Ca 1,20 kg'], ['Ingår', 'Ficka för RPS stålplatta klass C, Dry Tech-tröja'], ['Garanti', 'Livstidsgaranti. Räddar västen dig byts den ut kostnadsfritt mot polisrapport.']],
-      price: '4 995 kr', link: 'skyddsvastar.html#ksv'
-    },
-    stick: {
-      kicker: 'Stickskydd', name: 'KSV kniv- och stickskyddsväst', level: 'Skyddsnivå: stick och kniv',
-      img: 'media/vest-ksv-back.png', alt: 'KSV kniv- och stickskyddsväst, baksida',
-      copy: 'Ger maximalt stickskydd för hjärta, lungor, lever, mjälte, njurar och ryggrad. Stoppar även hagelskott på nära håll och skyddar mot slag med vassa och spetsiga tillhyggen.',
-      spec: [['Skyddar mot', '25 joule stick, hugg och skärvåld'], ['Godkänd enligt', 'EN ISO 14876-2'], ['Vikt', 'Ca 1,20 kg'], ['Passar även', 'Bilsport, kampsport och andra situationer där kroppens inre organ ska skyddas'], ['Garanti', 'Livstidsgaranti. Räddar västen dig byts den ut kostnadsfritt mot polisrapport.']],
-      price: '4 995 kr', link: 'skyddsvastar.html#ksv'
-    },
-    skott: {
-      kicker: 'Skottskydd', name: 'Skyddsväst P9 NIJ IIIA', level: 'Skyddsnivå: skott NIJ IIIA och kniv',
-      img: 'media/vest-p9.png', alt: 'Skyddsväst P9 NIJ IIIA',
-      copy: 'Mjuk, lätt och formbar väst som ger skott- och knivskydd för vitala organ med bibehållen låg profil. Rekommenderas för sin låga vikt och extra traumaskydd för hjärta och ryggrad.',
-      spec: [['Skyddar mot', '9 mm kaliber (ej 39B k-pist) och 25 joule kniv- och stickvåld (ej dubbeleggade knivar)'], ['Material', 'Dyneema, världens starkaste fiber'], ['Vikt', '0,90 kg'], ['Ingår', 'Traumaplatta för hjärta och ryggrad fram och bak, ficka för RPS stålplatta klass C'], ['Garanti', 'Livstidsgaranti. Räddar västen dig byts den ut kostnadsfritt mot polisrapport.']],
-      price: 'Från 8 445 kr', link: 'skyddsvastar.html#p9'
-    },
-    kombinerat: {
-      kicker: 'Kombinerat skydd', name: 'C.P.E Diamond med Outlast-fodral', level: 'Skyddsnivå: skott, kniv och stick i 360 grader',
-      img: 'media/vest-cpe-diamond.png', alt: 'C.P.E Diamond skyddsväst med Outlast-fodral',
-      copy: 'Marknadens lättaste väst som tar kaliber 9 mm. Utvecklad för polis, väktare och ordningsvakt. Panelerna överlappar på båda sidor och fodralet håller bäraren sval och torr.',
-      spec: [['Skyddar mot', 'Helmantlad 9 x 19 mm och .44 Magnum halvmantlad, stick, skär, kanyler och sylar'], ['Skyddsklass', 'RPS 1 (HG1A), certifierad skottsäker'], ['Material', '100 % Dyneema SB71, 14 lager'], ['Tillägg', 'Kardborre för tilläggsplatta 16 x 20 cm, skyddar då även mot 39B'], ['Garanti', 'Livstidsgaranti. Räddar västen dig byts den ut kostnadsfritt mot polisrapport.']],
-      price: '8 995 kr', link: 'cpe-diamond.html'
-    }
-  };
-  const panel = document.getElementById('selPanel');
-  if (panel) {
-    const tabs = [...document.querySelectorAll('.seg [role="tab"]')];
-    const img = document.getElementById('selImg');
-    let busy = false;
-    function render(key) {
-      const d = levels[key];
-      document.getElementById('selKicker').textContent = d.kicker;
-      document.getElementById('selName').textContent = d.name;
-      document.getElementById('selLevel').textContent = d.level;
-      document.getElementById('selCopy').textContent = d.copy;
-      document.getElementById('selSpec').innerHTML = d.spec.map(r => '<li><span>' + r[0] + '</span><span>' + r[1] + '</span></li>').join('');
-      document.getElementById('selPrice').textContent = d.price;
-      document.getElementById('selLink').href = d.link;
-      img.src = d.img; img.alt = d.alt;
-    }
-    tabs.forEach(t => t.addEventListener('click', () => {
-      if (t.getAttribute('aria-selected') === 'true' || busy) return;
-      busy = true;
-      tabs.forEach(x => x.setAttribute('aria-selected', String(x === t)));
-      panel.classList.add('switching');
-      setTimeout(() => { render(t.dataset.level); panel.classList.remove('switching'); busy = false; }, 320);
-    }));
-    window.__wagesSelect = (k) => { const t = tabs.find(x => x.dataset.level === k); t && t.click(); };
-  }
-
-  /* Produktsida: galleri och storlek */
-  const thumbs = [...document.querySelectorAll('.thumbs button')];
-  const main = document.querySelector('.gallery-main img');
-  thumbs.forEach(b => b.addEventListener('click', () => {
-    thumbs.forEach(x => x.setAttribute('aria-selected', String(x === b)));
-    main.style.opacity = 0;
-    setTimeout(() => { main.src = b.dataset.src; main.alt = b.dataset.alt || main.alt; main.style.opacity = 1; }, 200);
-  }));
-  const sizes = [...document.querySelectorAll('.sizes button')];
-  sizes.forEach(b => b.addEventListener('click', () => {
-    sizes.forEach(x => x.setAttribute('aria-selected', String(x === b)));
-    const buy = document.getElementById('buyLink');
-    if (buy && b.dataset.url) buy.href = b.dataset.url;
-  }));
-
-  /* Förfrågan: tack-läge */
-  if (location.search.indexOf('skickat=1') > -1) {
-    const f = document.querySelector('.form'); const ok = document.querySelector('.form-ok');
-    if (f && ok) { f.hidden = true; ok.hidden = false; }
-  }
+  var kop = document.getElementById('cpe-kop');
+  if (kop) document.querySelectorAll('.storlek').forEach(function(s){
+    s.addEventListener('click', function(e){
+      e.preventDefault();
+      document.querySelectorAll('.storlek').forEach(function(x){ x.classList.remove('aktiv'); }); s.classList.add('aktiv');
+      kop.href = s.getAttribute('href'); kop.textContent = 'Köp storlek ' + s.getAttribute('data-storlek') + ' i webbutiken';
+    });
+  });
+  var tack = document.getElementById('tack');
+  if (tack && /[?&]skickat=1/.test(location.search)) { tack.hidden = false; tack.scrollIntoView({ block: 'center' }); }
 })();

@@ -1,0 +1,23 @@
+BILDKÄLLOR, Wåges Security skiss v2 (2026-12-16)
+Alla foton är tillfälliga tills Wåges egna bilder finns. Fri kommersiell licens (Unsplash License / Pexels License).
+Alla är färgkorrigerade till samma palett (kall skugga, varmt ljus, dämpad mättnad).
+
+hero-krog              Unsplash Jc98GG-f7V0  Jahanzeb Ahsan  https://unsplash.com/photos/a-restaurant-sign-lit-up-in-the-dark-Jc98GG-f7V0
+hero-ordningsvakter    Wikimedia Commons, AleWi, CC BY-SA 4.0 (kräver namngivning), beskuren och färgkorrigerad
+                       https://commons.wikimedia.org/wiki/File:Ordningsvakter,_Orrskogen,_20230718_-_17.jpg
+hero-utrustning        Wikimedia Commons, AleWi, CC BY-SA 4.0 (kräver namngivning), beskuren och färgkorrigerad
+                       https://commons.wikimedia.org/wiki/File:Elitloppet,_20230528,_bild_17.jpg
+(Higgsfield-heron, jobb c9a1ad51 och e56a49e9, valdes bort av Isac 2026-12-16)
+stilleben-vast         Higgsfield gpt_image_2_6, jobb 5982deb2 (väst och ficklampa)
+stilleben-uniform      Higgsfield gpt_image_2_6, jobb 468b588e (alt b43bb345), Wåges egna OV-skjortjacka och OV-jacka som referens
+stilleben-1 / -2       Higgsfield gpt_image_2_6, jobb 681d0dd4 och 37e4f878 (batong, fängsel, handskar)
+stilleben-kangor       Higgsfield gpt_image_2_6, jobb 3d570e75 (alt cd0fd14b)
+uppdrag-ordningsvakt   Pexels 219095     mali maeder       https://www.pexels.com/photo/219095/
+uppdrag-vaktare        Unsplash 8FxJi5wuwKc  Collin        https://unsplash.com/photos/8FxJi5wuwKc
+uppdrag-skyddsvakt     Pexels 15515341   Tan Danh          https://www.pexels.com/photo/15515341/
+uppdrag-entrevard      Unsplash KUqiolCqWs0  Brian J. Tromp  https://unsplash.com/photos/KUqiolCqWs0
+uthyrning-event        Unsplash unr_EwrqN7Y  Mat Napo      https://unsplash.com/photos/unr_EwrqN7Y
+om-gata                Unsplash xhCBdEErqAY  ayumi kubo    https://unsplash.com/photos/xhCBdEErqAY
+
+Produktbilder (KSV, P9, C.P.E Diamond): Wåges egna bilder från webbutiken (cdn.yourvismawebsite.com).
+logo.png: Wåges egen ordbild från wages.se.
