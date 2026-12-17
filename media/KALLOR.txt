@@ -12,12 +12,15 @@ stilleben-vast         Higgsfield gpt_image_2_6, jobb 5982deb2 (väst och fickla
 stilleben-uniform      Higgsfield gpt_image_2_6, jobb 468b588e (alt b43bb345), Wåges egna OV-skjortjacka och OV-jacka som referens
 stilleben-1 / -2       Higgsfield gpt_image_2_6, jobb 681d0dd4 och 37e4f878 (batong, fängsel, handskar)
 stilleben-kangor       Higgsfield gpt_image_2_6, jobb 3d570e75 (alt cd0fd14b)
-uppdrag-ordningsvakt   Higgsfield gpt_image_2_6, jobb ab3f69b5 (krogentré, vakt bakifrån)
+uppdrag-ordningsvakt   Higgsfield gpt_image_2_6, jobb 7955731a (mörk sidogata, vakt långt bort bakifrån)
 uppdrag-vaktare        Higgsfield gpt_image_2_6, jobb d1fcc939 (rond i galleria)
 uppdrag-skyddsvakt     Higgsfield gpt_image_2_6, jobb 44783189 (bevakad grind)
-uppdrag-entrevard      Higgsfield gpt_image_2_6, jobb 2458162e (entrévärd vid restaurangdörr)
+uppdrag-entrevard      Higgsfield gpt_image_2_6, jobb 10641c93 (restaurangentré från andra sidan gatan)
 uthyrning-festival     Higgsfield gpt_image_2_6, jobb 849d90af (två vakter vid staket, festival)
 om-butik               Wåges egen bild från webbutiken (480 px)
 
 Produktbilder (KSV, P9, C.P.E Diamond): Wåges egna bilder från webbutiken (cdn.yourvismawebsite.com).
 logo.png: Wåges egen ordbild från wages.se.
+
+prod-*-scen            Wåges egna produktfoton (cdn.yourvismawebsite.com, 1920-varianten), frilagda med rembg och lagda på en mörk produktscen i Pillow.
+prod-<slug>            Wåges egna produktfoton från webbutiken, 1920-varianten, beskurna.

@@ -66,13 +66,13 @@
 /* skyddsnivåväljaren: Kniv och Stick → KSV, Skott → P9, Kombinerat → C.P.E Diamond */
 (function(){
   var V = {
-    kniv: { kicker: 'Kniv- och stickskydd', namn: 'KSV kniv- och stickskyddsväst', text: 'Svensk väst framtagen för snitt, stick och hugg med vassa eller spetsiga föremål. Stoppar även hagelskott på nära håll.', bild: 'media/prod-ksv.jpg', alt: 'KSV kniv- och stickskyddsväst', pris: '4 995 kr', kop: 'https://www.wages.se/webb-shop/skyddsvastar/ksv-kniv-stickskydds-vast',
+    kniv: { etikett: 'Nivå 1', kicker: 'Kniv- och stickskydd', namn: 'KSV kniv- och stickskyddsväst', text: 'Svensk väst framtagen för snitt, stick och hugg med vassa eller spetsiga föremål. Stoppar även hagelskott på nära håll.', bild: 'media/prod-ksv-scen.jpg', alt: 'KSV kniv- och stickskyddsväst', pris: '4 995 kr', kop: 'https://www.wages.se/webb-shop/skyddsvastar/ksv-kniv-stickskydds-vast',
       fakta: [['Skyddar mot', '25 J hugg, stick och skärvåld, hagelskott'], ['Standard', 'EN ISO 14876-2'], ['Vikt', 'ca 1,20 kg'], ['Garanti', 'Följer västen']] },
-    stick: { kicker: 'Stickskydd', namn: 'KSV kniv- och stickskyddsväst', text: 'Skyddar hjärta, lungor, lever, mjälte, njurar och ryggrad mot stick och hugg. Ficka för RPS stålplatta klass C ingår.', bild: 'media/prod-ksv.jpg', alt: 'KSV kniv- och stickskyddsväst', pris: '4 995 kr', kop: 'https://www.wages.se/webb-shop/skyddsvastar/ksv-kniv-stickskydds-vast',
+    stick: { etikett: 'Nivå 1', kicker: 'Stickskydd', namn: 'KSV kniv- och stickskyddsväst', text: 'Skyddar hjärta, lungor, lever, mjälte, njurar och ryggrad mot stick och hugg. Ficka för RPS stålplatta klass C ingår.', bild: 'media/prod-ksv-scen.jpg', alt: 'KSV kniv- och stickskyddsväst', pris: '4 995 kr', kop: 'https://www.wages.se/webb-shop/skyddsvastar/ksv-kniv-stickskydds-vast',
       fakta: [['Skyddar mot', '25 J stick och hugg, 25 J är mer än en människa förmår'], ['Standard', 'EN ISO 14876-2'], ['Vikt', 'ca 1,20 kg'], ['Ingår', 'Dry-Tech-tröja, ficka för stålplatta']] },
-    skott: { kicker: 'Skottskydd', namn: 'Skyddsväst P9 NIJ IIIA', text: 'Mjuk, lätt och formbar väst för skott- och knivskydd med låg profil. Rekommenderas för sin låga vikt och extra traumaskydd för hjärta och ryggrad.', bild: 'media/prod-p9.jpg', alt: 'Skyddsväst P9 NIJ IIIA', pris: 'Från 8 445 kr', kop: 'https://www.wages.se/webb-shop/skyddsvastar/skyddsvast-p9',
+    skott: { etikett: 'Nivå 2', kicker: 'Skottskydd', namn: 'Skyddsväst P9 NIJ IIIA', text: 'Mjuk, lätt och formbar väst för skott- och knivskydd med låg profil. Rekommenderas för sin låga vikt och extra traumaskydd för hjärta och ryggrad.', bild: 'media/prod-p9-scen.jpg', alt: 'Skyddsväst P9 NIJ IIIA', pris: 'Från 8 445 kr', kop: 'https://www.wages.se/webb-shop/skyddsvastar/skyddsvast-p9',
       fakta: [['Skyddar mot', '9 mm ammunition (ej 39B), 25 J kniv- och stickvåld'], ['Nivå', 'NIJ IIIA'], ['Material', 'Dyneema'], ['Vikt', '0,90 kg']] },
-    kombinerat: { kicker: 'Kombinerat skydd', namn: 'C.P.E Diamond med Outlast-fodral', text: 'Certifierad skottsäker väst med hög skyddsnivå i 360 grader runt kroppens vitala organ. Utvecklad för polis, väktare och ordningsvakt.', bild: 'media/prod-cpe-diamond.jpg', alt: 'C.P.E Diamond med Outlast-fodral', pris: '8 995 kr', kop: 'cpe-diamond.html',
+    kombinerat: { etikett: 'Nivå 3', kicker: 'Kombinerat skydd', namn: 'C.P.E Diamond med Outlast-fodral', text: 'Certifierad skottsäker väst med hög skyddsnivå i 360 grader runt kroppens vitala organ. Utvecklad för polis, väktare och ordningsvakt.', bild: 'media/prod-cpe-diamond-scen.jpg', alt: 'C.P.E Diamond med Outlast-fodral', pris: '8 995 kr', kop: 'cpe-diamond.html',
       fakta: [['Skyddar mot', '9 x 19 mm helmantlad, .44 Magnum, stick, skär, kanyler'], ['Skyddsklass', 'RPS 1 (HG1A), med tilläggsplatta även 39B'], ['Material', 'Dyneema SB71, 14 lager'], ['Garanti', 'Följer västen']] }
   };
   var knappar = document.querySelectorAll('.valjare-lista button');
@@ -84,6 +84,7 @@
     img.classList.add('byter');
     setTimeout(function(){ img.src = d.bild; img.alt = d.alt; img.classList.remove('byter'); }, 220);
     document.getElementById('valjare-kicker').textContent = d.kicker;
+    var et = document.getElementById('valjare-etikett'); if (et) et.textContent = d.etikett;
     document.getElementById('valjare-namn').textContent = d.namn;
     document.getElementById('valjare-text').textContent = d.text;
     document.getElementById('valjare-pris').textContent = d.pris;
@@ -116,4 +117,15 @@
   });
   var tack = document.getElementById('tack');
   if (tack && /[?&]skickat=1/.test(location.search)) { tack.hidden = false; tack.scrollIntoView({ block: 'center' }); }
+})();
+
+/* produktflikar på startsidan */
+(function(){
+  var flikar = document.querySelectorAll('.flikar button');
+  if (!flikar.length) return;
+  flikar.forEach(function(b){ b.addEventListener('click', function(){
+    var f = b.getAttribute('data-flik');
+    flikar.forEach(function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    document.querySelectorAll('.produktrad[data-flik]').forEach(function(r){ var on = r.getAttribute('data-flik') === f; r.hidden = !on; if (on) { r.classList.add('r'); requestAnimationFrame(function(){ r.classList.add('in'); }); } });
+  }); });
 })();
