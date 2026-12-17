@@ -12,12 +12,12 @@ stilleben-vast         Higgsfield gpt_image_2_6, jobb 5982deb2 (väst och fickla
 stilleben-uniform      Higgsfield gpt_image_2_6, jobb 468b588e (alt b43bb345), Wåges egna OV-skjortjacka och OV-jacka som referens
 stilleben-1 / -2       Higgsfield gpt_image_2_6, jobb 681d0dd4 och 37e4f878 (batong, fängsel, handskar)
 stilleben-kangor       Higgsfield gpt_image_2_6, jobb 3d570e75 (alt cd0fd14b)
-uppdrag-ordningsvakt   Pexels 219095     mali maeder       https://www.pexels.com/photo/219095/
-uppdrag-vaktare        Unsplash 8FxJi5wuwKc  Collin        https://unsplash.com/photos/8FxJi5wuwKc
-uppdrag-skyddsvakt     Pexels 15515341   Tan Danh          https://www.pexels.com/photo/15515341/
-uppdrag-entrevard      Unsplash KUqiolCqWs0  Brian J. Tromp  https://unsplash.com/photos/KUqiolCqWs0
-uthyrning-event        Unsplash unr_EwrqN7Y  Mat Napo      https://unsplash.com/photos/unr_EwrqN7Y
-om-gata                Unsplash xhCBdEErqAY  ayumi kubo    https://unsplash.com/photos/xhCBdEErqAY
+uppdrag-ordningsvakt   Higgsfield gpt_image_2_6, jobb ab3f69b5 (krogentré, vakt bakifrån)
+uppdrag-vaktare        Higgsfield gpt_image_2_6, jobb d1fcc939 (rond i galleria)
+uppdrag-skyddsvakt     Higgsfield gpt_image_2_6, jobb 44783189 (bevakad grind)
+uppdrag-entrevard      Higgsfield gpt_image_2_6, jobb 2458162e (entrévärd vid restaurangdörr)
+uthyrning-festival     Higgsfield gpt_image_2_6, jobb 849d90af (två vakter vid staket, festival)
+om-butik               Wåges egen bild från webbutiken (480 px)
 
 Produktbilder (KSV, P9, C.P.E Diamond): Wåges egna bilder från webbutiken (cdn.yourvismawebsite.com).
 logo.png: Wåges egen ordbild från wages.se.
