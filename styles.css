@@ -508,7 +508,87 @@ h3{font-size:clamp(20px,1.75vw,24px)}
 .produkt-text h3{font-size:16px}
 .produkt-text p{font-size:13px}
 .jamfor .kicker{margin-bottom:12px}
-@media (max-width:900px){.produktrad--4{display:flex}.produkt{flex-basis:64vw}}
+/* ersatt av lyft 2026-12-20 */
 
 .niva-bild{background:#1a1c1e;padding:0}
 .niva-bild img{width:100%;height:100%;object-fit:cover}
+
+/* === lyft 2026-12-20: header, väljare, produktkort, jämförelsetabell === */
+.topp .infobar{height:34px;font-size:12px;letter-spacing:.06em;order:-1}
+.header{height:68px}
+@media (max-width:760px){.header{height:60px}.mobilmeny{inset:94px 0 0 0}.topp .infobar{height:auto;padding:8px var(--gutter)}}
+
+/* väljaren: segmenterad flikrad med aktiv indikator, 50/50-kort, 2x2-rutnät */
+.valjare{display:block;border:0;background:transparent}
+.valjare-flikar{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--linje-d);background:var(--kol-2);margin-bottom:8px}
+.valjare-flikar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 12px;text-align:center;color:var(--ljus-2);border-right:1px solid var(--linje-d);position:relative;transition:color .3s var(--ease),background .3s var(--ease)}
+.valjare-flikar button:last-child{border-right:0}
+.valjare-flikar button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--rod);transform:scaleX(0);transform-origin:center;transition:transform .45s var(--ease)}
+.valjare-flikar button[aria-selected="true"]{color:var(--ljus);background:rgba(255,255,255,.04)}
+.valjare-flikar button[aria-selected="true"]::after{transform:scaleX(1)}
+.valjare-flikar button:hover{color:var(--ljus)}
+.valjare-flikar .valjare-rubrik{font-family:var(--f-rub);font-size:20px;font-weight:500;line-height:1.1}
+.valjare-flikar .valjare-under{font-size:12px;color:var(--mute)}
+.valjare-kort{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--linje-d);background:var(--kol-2)}
+.valjare-kort .valjare-bild{aspect-ratio:4/3;min-height:0;padding:0;background:#1a1c1e;border-right:1px solid var(--linje-d);position:relative;overflow:hidden}
+.valjare-kort .valjare-bild img{width:100%;height:100%;object-fit:cover;display:block}
+.valjare-kort .valjare-fakta{padding:32px 36px 28px;display:flex;flex-direction:column;gap:12px}
+.valjare-kort .valjare-etikett{position:static;align-self:flex-start;display:inline-block;margin-bottom:2px}
+.valjare-kort .valjare-fakta h3{font-size:clamp(22px,1.9vw,26px)}
+.valjare-kort .valjare-fakta > p:not(.kicker){color:var(--ljus-2);font-size:15px;max-width:52ch}
+.fakta-rutnat{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--linje-d);margin-top:6px}
+.fakta-rutnat div{padding:14px 16px;border-right:1px solid var(--linje-d);border-bottom:1px solid var(--linje-d);display:flex;flex-direction:column;gap:6px;font-variant-numeric:tabular-nums}
+.fakta-rutnat div:nth-child(2n){border-right:0}
+.fakta-rutnat div:nth-last-child(-n+2){border-bottom:0}
+.fakta-rutnat dt{color:var(--mute);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.fakta-rutnat dd{font-size:14px;color:var(--ljus);line-height:1.45}
+.valjare-kort .valjare-pris{margin-top:auto;padding-top:18px;border-top:1px solid var(--linje-d);font-variant-numeric:tabular-nums}
+.komplettera{display:grid;grid-template-columns:auto 1fr 1fr 1fr;align-items:center;gap:0;border:1px solid var(--linje-d);border-top:0;background:var(--kol-2)}
+.komplettera .kicker{padding:0 24px;white-space:nowrap}
+.komplettera a{display:flex;align-items:center;gap:14px;padding:12px 18px;border-left:1px solid var(--linje-d);color:var(--ljus);font-size:14px;transition:background .3s var(--ease)}
+.komplettera a:hover{background:rgba(255,255,255,.04)}
+.komplettera img{width:44px;height:44px;object-fit:contain;background:#fff;padding:4px;flex:0 0 auto}
+.komplettera span{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.komplettera strong{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.komplettera small{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.komplettera svg{width:14px;height:14px;flex:0 0 auto;color:var(--ljus-2)}
+@media (max-width:1060px){
+  .valjare-kort{grid-template-columns:1fr}
+  .valjare-kort .valjare-bild{border-right:0;border-bottom:1px solid var(--linje-d)}
+  .komplettera{grid-template-columns:1fr}
+  .komplettera .kicker{padding:14px 18px 6px}
+  .komplettera a{border-left:0;border-top:1px solid var(--linje-d)}
+}
+@media (max-width:760px){
+  .valjare-flikar button{padding:12px 6px}
+  .valjare-flikar .valjare-rubrik{font-size:14px;font-family:var(--f-brod);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .valjare-flikar .valjare-under{display:none}
+  .valjare-kort .valjare-fakta{padding:22px 18px 22px}
+  .fakta-rutnat{grid-template-columns:1fr 1fr}
+  .fakta-rutnat div{padding:12px}
+}
+
+/* produktkort: jämna kort, 4 kolumner, 2 på platta, 2 eller 1 på mobil */
+.produktrad--4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.produkt{height:100%}
+.produkt-bild{aspect-ratio:4/5;padding:24px;background:#fff}
+.produkt-bild img:not(.produkt-bak){max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
+.produkt-text{flex:1;display:flex;flex-direction:column}
+.produkt-fot{margin-top:auto}
+.produkt-fot .pris{font-variant-numeric:tabular-nums}
+.tagg{top:12px;left:12px}
+@media (max-width:1060px){.produktrad--4{display:grid;grid-template-columns:repeat(2,1fr);margin-inline:0;padding-inline:0;overflow:visible}.produkt{flex:none;max-width:none}}
+@media (max-width:420px){.produktrad--4{grid-template-columns:1fr}}
+
+/* jämförelsetabell: radkontrast, sticky första kolumn, tabellsiffror */
+.jamfor table{font-variant-numeric:tabular-nums}
+.jamfor tbody tr:nth-child(odd) td,.jamfor tbody tr:nth-child(odd) th{background:rgba(23,24,26,.035)}
+.jamfor th,.jamfor td{padding:14px 16px}
+.jamfor thead th{background:transparent}
+.jamfor tbody th{background:var(--off)}
+.jamfor td{white-space:nowrap}
+@media (max-width:760px){
+  .jamfor th:first-child{position:sticky;left:0;z-index:1;background:var(--off);box-shadow:1px 0 0 var(--linje-l)}
+  .jamfor tbody tr:nth-child(odd) th{background:#ebe8e2}
+  .jamfor tbody th{width:120px}
+}

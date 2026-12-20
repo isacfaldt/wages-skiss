@@ -75,7 +75,7 @@
     kombinerat: { etikett: 'Nivå 3', kicker: 'Kombinerat skydd', namn: 'C.P.E Diamond med Outlast-fodral', text: 'Certifierad skottsäker väst med hög skyddsnivå i 360 grader runt kroppens vitala organ. Utvecklad för polis, väktare och ordningsvakt.', bild: 'media/prod-cpe-diamond-scen.jpg', alt: 'C.P.E Diamond med Outlast-fodral', pris: '8 995 kr', kop: 'cpe-diamond.html',
       fakta: [['Skyddar mot', '9 x 19 mm helmantlad, .44 Magnum, stick, skär, kanyler'], ['Skyddsklass', 'RPS 1 (HG1A), med tilläggsplatta även 39B'], ['Material', 'Dyneema SB71, 14 lager'], ['Garanti', 'Följer västen']] }
   };
-  var knappar = document.querySelectorAll('.valjare-lista button');
+  var knappar = document.querySelectorAll('.valjare-flikar button');
   if (!knappar.length) return;
   var img = document.getElementById('valjare-img');
   function byt(n){
