@@ -592,3 +592,45 @@ h3{font-size:clamp(20px,1.75vw,24px)}
   .jamfor tbody tr:nth-child(odd) th{background:#ebe8e2}
   .jamfor tbody th{width:120px}
 }
+
+/* === lyft 2 2026-12-20: 5.11-produktkort, skyddsnivåmätare, luft === */
+.vit{background:var(--vit);color:var(--ink)}
+.produkter .produktrad--4{gap:24px}
+.produkter .produkt{background:transparent;border:0}
+.produkter .produkt:hover{border:0}
+.produkter .produkt-bild{background:var(--off);padding:28px;aspect-ratio:4/5}
+.produkter .produkt:hover .produkt-bild{background:var(--off-2)}
+.produkter .produkt-text{padding:16px 2px 0;border-top:0;gap:6px}
+.produkter .produkt-text h3{font-size:15px;font-weight:600;line-height:1.3}
+.produkter .produkt-text p{font-size:13px;color:var(--ink-2)}
+.produkter .produkt-fot{border-top:0;padding-top:6px}
+.produkter .produkt-fot .pris{font-size:15px;font-weight:600}
+.produkter .tagg{background:var(--vit);color:var(--ink);border:1px solid var(--linje-l);top:12px;left:12px}
+.produkter .flikar{border-bottom:1px solid var(--linje-l)}
+.produkter .flikar button::after{background:var(--rod)}
+.produkter .jamfor{margin-top:56px;padding-top:32px;border-top:1px solid var(--linje-l)}
+.produkter .jamfor tbody tr:nth-child(odd) td,.produkter .jamfor tbody tr:nth-child(odd) th{background:var(--off)}
+.produkter .jamfor tbody th{background:transparent}
+@media (max-width:1060px){.produkter .produktrad--4{gap:16px}}
+
+/* skyddsnivåmätare: tre segment, fylls efter nivå */
+.niva-rad{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.niva-matare{display:inline-flex;gap:4px}
+.niva-matare i{display:block;width:26px;height:6px;background:rgba(255,255,255,.14)}
+.niva-matare[data-niva="1"] i:nth-child(-n+1),.niva-matare[data-niva="2"] i:nth-child(-n+2),.niva-matare[data-niva="3"] i:nth-child(-n+3){background:var(--rod)}
+.niva-text{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+.valjare-kort .valjare-etikett{margin-bottom:0}
+
+/* kategorikort: mer luft och tydligare titelzon, UF PRO-proportion */
+.kortrad{gap:12px}
+.kort-text{padding:30px 30px 32px}
+.kort-text h3{margin-bottom:12px}
+
+/* sektionsrytm: mer luft mellan sektioner som UF PRO */
+.sektion{padding:104px 0}
+.sekt-huvud{margin-bottom:44px}
+.sekt-huvud p{font-size:17px}
+@media (max-width:760px){.sektion{padding:72px 0}.sekt-huvud{margin-bottom:32px}}
+
+.komplettera img{background:var(--off);padding:6px}
+.produkter .produkt-bild{padding:36px}
