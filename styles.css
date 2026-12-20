@@ -634,3 +634,106 @@ h3{font-size:clamp(20px,1.75vw,24px)}
 
 .komplettera img{background:var(--off);padding:6px}
 .produkter .produkt-bild{padding:36px}
+
+/* === omgång 3 2026-12-20: helhet efter ufpro, hqg, 5.11 === */
+/* typografi: tyngre rubriker, röda kickers på mörkt, större ingresser */
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.012em}
+h2{font-size:clamp(28px,2.6vw,36px)}
+.morkt .kicker,.svart .kicker,.hero-text .kicker{color:#D4566A}
+.sekt-huvud .kicker{margin-bottom:12px}
+.lank{font-size:13px}
+.lank svg{width:16px;height:16px}
+
+/* header som UF PRO: större logga, breda caps, ikoner */
+.header{height:80px}
+.header .wrap{gap:40px}
+.logo img{height:38px}
+.nav{gap:34px;margin-left:24px}
+.nav a{font-size:12px;letter-spacing:.18em;font-weight:600}
+.header-h{gap:18px}
+.header-h .ikon{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;color:var(--ljus)}
+.header-h .ikon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.header-h .knapp{min-height:42px;padding:0 20px;font-size:12px;letter-spacing:.16em}
+.topp .infobar{height:36px;font-size:12px}
+@media (max-width:1180px){.nav{gap:22px}.nav a{letter-spacing:.12em}}
+@media (max-width:1060px){.header-h .ikon{display:none}}
+@media (max-width:760px){.header{height:64px}.logo img{height:30px}.mobilmeny{inset:100px 0 0 0}}
+
+/* hero: text i högerkolumn, gradient från höger och underkant */
+.hero{height:calc(100svh - 116px);min-height:640px;max-height:860px;justify-content:flex-end;text-align:left}
+.hero-shade{background:linear-gradient(90deg,rgba(11,11,12,.05) 35%,rgba(11,11,12,.55) 70%,rgba(11,11,12,.82) 100%),linear-gradient(180deg,rgba(11,11,12,.25) 0%,rgba(11,11,12,0) 30%,rgba(11,11,12,.55) 100%)}
+.hero-text--hoger{max-width:none;width:min(100% - 2*var(--gutter),var(--maxw));margin-inline:auto;display:grid;grid-template-columns:1fr minmax(0,560px);padding:0 0 clamp(48px,7vh,80px)}
+.hero-text--hoger .hero-slidetext{grid-column:2;text-align:left}
+.hero-text--hoger h1,.hero-text--hoger .h1{font-size:clamp(32px,3.4vw,46px);text-wrap:balance}
+.hero-text--hoger .hero-slidetext > p:not(.kicker){margin:0 0 28px;max-width:46ch}
+.hero-text--hoger .hero-styr{grid-column:2;justify-content:flex-start;margin-top:34px}
+@media (max-width:900px){
+  .hero-text--hoger{grid-template-columns:1fr}
+  .hero-text--hoger .hero-slidetext,.hero-text--hoger .hero-styr{grid-column:1}
+  .hero-shade{background:linear-gradient(180deg,rgba(11,11,12,.3) 0%,rgba(11,11,12,.05) 30%,rgba(11,11,12,.85) 100%)}
+  .hero-slide[data-i="0"] img{object-position:30% 50%}
+  .hero-slide[data-i="1"] img{object-position:30% 50%}
+}
+
+/* kategorier som hqg-mosaik: en stor till vänster, tre staplade till höger, kant i kant */
+.mosaik{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:2px;background:var(--off-2)}
+.mosaik .kort{aspect-ratio:auto;min-height:220px}
+.mosaik .kort--stor{grid-row:1/4}
+.mosaik .kort--stor .kort-text h3{font-size:clamp(28px,2.6vw,36px)}
+.mosaik .kort--stor .kort-text p{font-size:16px;max-width:34ch;min-height:0}
+.mosaik .kort:not(.kort--stor) .kort-text{padding:24px 28px 26px}
+.mosaik .kort:not(.kort--stor) .kort-text p{display:none}
+.mosaik .kort:not(.kort--stor) .kort-text h3{margin-bottom:6px}
+.mosaik .kort:not(.kort--stor) .kort-text .lank{margin-top:10px}
+.mosaik .kort:not(.kort--stor) img{object-position:50% 45%}
+@media (max-width:1060px){
+  .mosaik{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:2px;margin-inline:0;padding-inline:0;overflow:visible}
+  .mosaik .kort{flex:none;max-width:none;aspect-ratio:4/5;min-height:0}
+  .mosaik .kort--stor{grid-column:1/3;grid-row:auto;aspect-ratio:16/10}
+  .mosaik .kort:not(.kort--stor) .kort-text p{display:none}
+}
+@media (max-width:560px){.mosaik .kort{aspect-ratio:1/1}.mosaik .kort--stor{aspect-ratio:4/3}}
+
+/* uppdrag i helbredd, kant i kant som UF PRO:s mission-rad */
+.uppdragsrad--hel{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--kol-2);margin:0}
+.uppdragsrad--hel .uppdrag{aspect-ratio:3/4}
+.uppdragsrad--hel .uppdrag-text{padding:32px 36px 34px}
+.uppdragsrad--hel .uppdrag-text h3{font-size:clamp(26px,2.2vw,32px)}
+#uppdrag .avtal-rad{margin-top:0;border-top:0}
+#uppdrag > .wrap:first-child .sekt-huvud{margin-bottom:40px}
+@media (max-width:1060px){
+  .uppdragsrad--hel{display:grid;grid-template-columns:1fr 1fr;overflow:visible;padding-inline:0;margin-inline:0;scroll-snap-type:none}
+  .uppdragsrad--hel .uppdrag{flex:none;max-width:none;aspect-ratio:4/5}
+}
+@media (max-width:560px){.uppdragsrad--hel{grid-template-columns:1fr}.uppdragsrad--hel .uppdrag{aspect-ratio:4/3}}
+
+/* produkter som 5.11: rakt på vitt, linjer mellan korten, namn och pris i samma vikt */
+.produkter{background:#fff}
+.produkter .produktrad--4{gap:0;border-top:1px solid var(--linje-l);border-left:1px solid var(--linje-l)}
+.produkter .produkt{border-right:1px solid var(--linje-l);border-bottom:1px solid var(--linje-l);padding:24px 24px 28px;background:#fff}
+.produkter .produkt:hover{background:var(--vit)}
+.produkter .produkt-bild{background:transparent;padding:16px;aspect-ratio:4/5}
+.produkter .produkt:hover .produkt-bild{background:transparent}
+.produkter .produkt:hover .produkt-bild img:not(.produkt-bak){transform:scale(1.04);opacity:1}
+.produkter .produkt-bild img:not(.produkt-bak){transition:transform .9s var(--ease)}
+.produkter .produkt-text{padding:18px 0 0;text-align:center;align-items:center}
+.produkter .produkt-text h3{font-size:15px;font-weight:600}
+.produkter .produkt-text p{font-size:13px;max-width:30ch}
+.produkter .produkt-fot{justify-content:center;gap:14px;width:100%}
+.produkter .produkt-fot .pris{font-size:15px;font-weight:600}
+.produkter .produkt-fot .vikt{display:none}
+.produkter .tagg{top:16px;left:16px;background:transparent;border:0;padding:0;color:var(--mute);font-size:10px}
+.produkter .jamfor{border-top:0}
+@media (max-width:1060px){.produkter .produktrad--4{gap:0}.produkter .produkt{padding:16px 14px 20px}}
+
+/* väljaren: kort kant i kant med sektionen, inte inramad */
+.valjare-flikar{margin-bottom:2px}
+.komplettera{border-top:0;margin-top:2px;border-top:1px solid var(--linje-d)}
+
+/* footer: helbredds-ordbild i rött på svart, sedan kolumnerna */
+.footer{padding-top:0}
+.footer-ord{padding:72px var(--gutter) 40px;border-bottom:1px solid var(--linje-d);margin-bottom:56px}
+.footer-ord img{width:min(100%,1180px);height:auto;margin:0 auto;display:block;opacity:.96}
+@media (max-width:760px){.footer-ord{padding:48px var(--gutter) 28px;margin-bottom:40px}}
+
+.footer-ord img{width:min(100%,880px)}
