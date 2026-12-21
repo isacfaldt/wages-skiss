@@ -4,12 +4,12 @@
   --kol-2:#1C1E20;
   --kol-3:#26292C;
   --svart:#0B0B0C;      /* header och trust-rad */
-  --off:#F1EEE8;        /* varm off-white */
-  --off-2:#E7E3DC;
-  --vit:#FBFAF8;
+  --off:#F0F0F0;        /* neutral ljusgrå som ufpro */
+  --off-2:#E4E4E4;
+  --vit:#FFFFFF;
   --ink:#17181A;
   --ink-2:#4A4D52;
-  --ljus:#ECEAE5;
+  --ljus:#F2F2F2;
   --ljus-2:#B9BBBF;
   --mute:#8A8D92;
   --linje-d:rgba(255,255,255,.14);
@@ -756,7 +756,7 @@ h2{font-size:clamp(28px,2.6vw,36px)}
 .skydd .valjare-rubrik{font-family:var(--f-brod);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .skydd .valjare-under{font-size:13px;color:var(--mute);letter-spacing:0;text-transform:none;font-weight:400}
 .skydd .valjare-kort{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:0 72px;min-height:0;padding:56px 0 0;border:0;background:transparent}
-.skydd .valjare-bild{background:linear-gradient(180deg,#F6F4F0 0%,#E9E6E0 100%);padding:48px;display:flex;align-items:center;justify-content:center;min-height:520px;border:0;position:relative;aspect-ratio:1/1}
+.skydd .valjare-bild{background:linear-gradient(180deg,#FFFFFF 0%,#EBEBEB 100%);padding:48px;display:flex;align-items:center;justify-content:center;min-height:520px;border:0;position:relative;aspect-ratio:1/1}
 .skydd .valjare-bild img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18))}
 .skydd .valjare-fakta{padding:8px 0 0;gap:16px}
 .skydd .niva-rad{gap:14px}
@@ -818,8 +818,8 @@ body{font-size:15px}
 .produkter .produktrad--4::-webkit-scrollbar{display:none}
 .produkter .produkt{flex:0 0 calc((100% - 24px)/4);max-width:none;scroll-snap-align:start;background:#fff;border:0;padding:0;display:flex;flex-direction:column}
 .produkter .produkt:hover{background:#fff}
-.produkter .produkt-bild{background:#ECEAE5;aspect-ratio:1/1;padding:30px;position:relative;margin:0}
-.produkter .produkt:hover .produkt-bild{background:#ECEAE5}
+.produkter .produkt-bild{background:#EBEBEB;aspect-ratio:1/1;padding:30px;position:relative;margin:0}
+.produkter .produkt:hover .produkt-bild{background:#EBEBEB}
 .produkter .produkt-bild img:not(.produkt-bak){transition:transform .9s var(--ease)}
 .produkter .produkt:hover .produkt-bild img:not(.produkt-bak){transform:scale(1.04)}
 .produkter .tagg{top:12px;left:12px;background:var(--rod);color:#fff;font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;padding:3px 8px;border:0;line-height:1.3}
