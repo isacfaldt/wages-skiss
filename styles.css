@@ -744,3 +744,52 @@ h2{font-size:clamp(28px,2.6vw,36px)}
 .hero-text .hero-slidetext > p:not(.kicker){margin:0 auto 28px;max-width:52ch}
 .hero-text .hero-styr{margin-top:34px}
 @media (max-width:900px){.hero-slide[data-i="0"] img,.hero-slide[data-i="1"] img{object-position:50% 50%}}
+/* === skyddsnivå ljus och ren 2026-12-21: produkten fristående på mjuk yta, fakta som rader, inga boxar === */
+.skydd .kicker{color:var(--mute)}
+.skydd .valjare{display:block;border:0;background:transparent}
+.skydd .valjare-flikar{display:flex;gap:36px;border-bottom:1px solid var(--linje-l);margin-bottom:0;background:transparent}
+.skydd .valjare-flikar button{flex:0 0 auto;text-align:left;padding:0 0 18px;border:0;background:transparent;display:flex;flex-direction:column;gap:4px;position:relative;color:var(--mute)}
+.skydd .valjare-flikar button::before,.skydd .valjare-flikar button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.skydd .valjare-flikar button[aria-selected="true"]{color:var(--ink);background:transparent}
+.skydd .valjare-flikar button[aria-selected="true"]::after{transform:scaleX(1)}
+.skydd .valjare-flikar button:hover{color:var(--ink)}
+.skydd .valjare-rubrik{font-family:var(--f-brod);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.skydd .valjare-under{font-size:13px;color:var(--mute);letter-spacing:0;text-transform:none;font-weight:400}
+.skydd .valjare-kort{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:0 72px;min-height:0;padding:56px 0 0;border:0;background:transparent}
+.skydd .valjare-bild{background:linear-gradient(180deg,#F6F4F0 0%,#E9E6E0 100%);padding:48px;display:flex;align-items:center;justify-content:center;min-height:520px;border:0;position:relative;aspect-ratio:1/1}
+.skydd .valjare-bild img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18))}
+.skydd .valjare-fakta{padding:8px 0 0;gap:16px}
+.skydd .niva-rad{gap:14px}
+.skydd .valjare-etikett{position:static;padding:0;border:0;color:var(--ink);font-size:11px;letter-spacing:.14em}
+.skydd .niva-matare{display:inline-flex;gap:3px}
+.skydd .niva-matare i{width:34px;height:3px;background:var(--linje-l)}
+.skydd .niva-matare[data-niva="1"] i:nth-child(-n+1),.skydd .niva-matare[data-niva="2"] i:nth-child(-n+2),.skydd .niva-matare[data-niva="3"] i:nth-child(-n+3){background:var(--rod)}
+.skydd .niva-text{font-size:13px;color:var(--mute)}
+.skydd .valjare-fakta .kicker{color:var(--rod)}
+.skydd .valjare-fakta h3{font-size:clamp(26px,2.4vw,34px);color:var(--ink)}
+.skydd .valjare-fakta > p:not(.kicker){color:var(--ink-2);font-size:16px;max-width:48ch}
+.skydd .fakta-rutnat{grid-template-columns:1fr;border:0;border-top:1px solid var(--linje-l);margin-top:10px}
+.skydd .fakta-rutnat div{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:13px 0;border:0;border-bottom:1px solid var(--linje-l)}
+.skydd .fakta-rutnat dt{color:var(--mute)}
+.skydd .fakta-rutnat dd{color:var(--ink);font-size:15px}
+.skydd .valjare-pris{padding-top:26px;border-top:0}
+.skydd .valjare-pris span{color:var(--ink);font-size:30px;font-weight:600}
+.skydd .komplettera{margin-top:56px;border:0;border-top:1px solid var(--linje-l);background:transparent;grid-template-columns:auto 1fr 1fr 1fr}
+.skydd .komplettera .kicker{color:var(--mute);padding:0 32px 0 0}
+.skydd .komplettera a{border:0;border-left:1px solid var(--linje-l);color:var(--ink);padding:18px 22px}
+.skydd .komplettera a:hover{background:rgba(0,0,0,.025)}
+.skydd .komplettera img{background:transparent;padding:0;width:52px;height:52px}
+.skydd .komplettera small{color:var(--mute)}
+@media (max-width:1060px){
+  .skydd .valjare{grid-template-columns:1fr}
+  .skydd .valjare-flikar{gap:24px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--linje-l)}
+  .skydd .valjare-flikar button{padding:0 0 14px;border:0}
+  .skydd .valjare-under{display:none}
+  .skydd .valjare-kort{grid-template-columns:1fr;gap:32px;padding-top:32px}
+  .skydd .valjare-bild{min-height:0;padding:32px;aspect-ratio:4/3;border:0}
+  .skydd .valjare-fakta{padding:0}
+  .skydd .komplettera{grid-template-columns:1fr;margin-top:40px}
+  .skydd .komplettera .kicker{padding:18px 0 6px}
+  .skydd .komplettera a{border-left:0;border-top:1px solid var(--linje-l);padding:14px 0}
+}
+@media (max-width:560px){.skydd .valjare-rubrik{font-size:12px}.skydd .fakta-rutnat div{grid-template-columns:110px 1fr}.skydd .valjare-bild{aspect-ratio:1/1}}

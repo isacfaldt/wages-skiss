@@ -24,3 +24,11 @@ logo.png: Wåges egen ordbild från wages.se.
 
 prod-*-scen            Wåges egna produktfoton (cdn.yourvismawebsite.com, 1920-varianten), frilagda med rembg och lagda på en mörk produktscen i Pillow.
 prod-<slug>            Wåges egna produktfoton från webbutiken, 1920-varianten, beskurna.
+
+2026-12-21 Uppdragskorten bytta till riktiga foton (Unsplash License, fri användning, ingen attribution krävs):
+- uppdrag-ordningsvakt-900.jpg: https://unsplash.com/photos/cobblestone-street-illuminated-by-warm-outdoor-lamps-at-night--BoW4on7Oi8
+- uppdrag-vaktare-900.jpg: https://unsplash.com/photos/a-long-dark-hallway-with-lights-on-the-ceiling (photo-1721973923996-f10b2ebdb185)
+- uppdrag-skyddsvakt-900.jpg: https://unsplash.com/photos/a-light-shines-brightly-on-a-dark-street-NLECtWFEXj8
+- uppdrag-entrevard-900.jpg: https://unsplash.com/photos/a-building-that-has-some-lights-on-it-27lV2hbTxTw
+Alla beskurna 3:4 och graderade med samma ffmpeg-kedja som övriga foton. De fyra Higgsfield-bilderna som låg här innan är borttagna ur sajten.
+Skyddsnivå-väljaren visar nu friläggningarna prod-ksv/p9/cpe-diamond.webp på ljus yta i stället för prod-*-scen.jpg.
