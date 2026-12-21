@@ -131,3 +131,24 @@
     document.querySelectorAll('.produktrad[data-flik]').forEach(function(r){ var on = r.getAttribute('data-flik') === f; r.hidden = !on; if (on) { r.classList.add('r'); requestAnimationFrame(function(){ r.classList.add('in'); }); } });
   }); });
 })();
+
+/* produktkarusell: pilarna bläddrar den synliga raden ett kort i taget */
+(function(){
+  var styr = document.querySelector('.karusell-styr');
+  if (!styr) return;
+  function rad(){ return document.querySelector('.produktrad--4:not([hidden])'); }
+  function uppdatera(){
+    var r = rad(); if (!r) return;
+    var kan = r.scrollWidth > r.clientWidth + 2;
+    styr.querySelector('[data-dir="-1"]').disabled = !kan || r.scrollLeft <= 2;
+    styr.querySelector('[data-dir="1"]').disabled = !kan || r.scrollLeft + r.clientWidth >= r.scrollWidth - 2;
+  }
+  styr.querySelectorAll('.pil').forEach(function(b){ b.addEventListener('click', function(){
+    var r = rad(); if (!r) return;
+    var kort = r.querySelector('.produkt'); var steg = kort ? kort.getBoundingClientRect().width + 8 : 340;
+    r.scrollBy({ left: steg * Number(b.dataset.dir), behavior: 'smooth' });
+  }); });
+  document.querySelectorAll('.produktrad--4').forEach(function(r){ r.addEventListener('scroll', uppdatera, { passive: true }); });
+  document.querySelectorAll('.flikar button').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(uppdatera, 50); }); });
+  window.addEventListener('resize', uppdatera); uppdatera(); setTimeout(uppdatera, 600);
+})();

@@ -793,3 +793,48 @@ h2{font-size:clamp(28px,2.6vw,36px)}
   .skydd .komplettera a{border-left:0;border-top:1px solid var(--linje-l);padding:14px 0}
 }
 @media (max-width:560px){.skydd .valjare-rubrik{font-size:12px}.skydd .fakta-rutnat div{grid-template-columns:110px 1fr}.skydd .valjare-bild{aspect-ratio:1/1}}
+/* === typsnitt som ufpro.com 2026-12-21: Montserrat brödtext, Archivo Expanded som Monument-ersättare i rubriker === */
+:root{--f-rub:'Archivo',system-ui,sans-serif;--f-brod:'Montserrat',system-ui,sans-serif}
+h1,h2,h3,h4,.h1,.valjare-pris span,.footer-ord{font-family:var(--f-rub);font-stretch:125%;font-weight:500;letter-spacing:0}
+h2{font-size:clamp(24px,2.2vw,30px);line-height:1.25}
+h1,.h1{font-size:clamp(28px,3vw,40px);line-height:1.15}
+.hero-text h1,.hero-text .h1{font-size:clamp(28px,3vw,40px)}
+h3{font-size:clamp(18px,1.5vw,20px)}
+.mosaik .kort--stor .kort-text h3{font-size:clamp(22px,2vw,28px)}
+.uppdragsrad--hel .uppdrag-text h3{font-size:clamp(20px,1.7vw,24px)}
+body{font-size:15px}
+.sekt-huvud > div > p:not(.kicker){font-weight:500;font-size:16px}
+.kicker,.lank,.nav a,.flikar button,.valjare-rubrik,.tagg,.fakta-rutnat dt,.header-h .knapp,.knapp{font-family:var(--f-brod)}
+.nav a{font-weight:600;font-size:12px;letter-spacing:.14em}
+.produkter .produkt-text h3,.komplettera strong,.jamfor th{font-family:var(--f-brod);font-stretch:100%}
+
+/* === produktsektionen som ufpro.com Featured Products: ljusgrå yta, vita kort 338 px, 8 px fogar, karusell === */
+.produkter{background:var(--off)}
+.produkter .flikar{gap:32px;border-bottom:1px solid var(--linje-l);margin-bottom:24px}
+.produkter .flikar button{font-size:15px;font-weight:400;letter-spacing:.02em;padding:12px 0;color:var(--ink)}
+.produkter .flikar button[aria-selected="true"]{font-weight:600}
+.produkter .flikar button::after{height:2px;background:var(--ink)}
+.produkter .produktrad--4{display:flex;gap:8px;border:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0;margin:0}
+.produkter .produktrad--4::-webkit-scrollbar{display:none}
+.produkter .produkt{flex:0 0 calc((100% - 24px)/4);max-width:none;scroll-snap-align:start;background:#fff;border:0;padding:0;display:flex;flex-direction:column}
+.produkter .produkt:hover{background:#fff}
+.produkter .produkt-bild{background:#ECEAE5;aspect-ratio:1/1;padding:30px;position:relative;margin:0}
+.produkter .produkt:hover .produkt-bild{background:#ECEAE5}
+.produkter .produkt-bild img:not(.produkt-bak){transition:transform .9s var(--ease)}
+.produkter .produkt:hover .produkt-bild img:not(.produkt-bak){transform:scale(1.04)}
+.produkter .tagg{top:12px;left:12px;background:var(--rod);color:#fff;font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;padding:3px 8px;border:0;line-height:1.3}
+.produkter .hjarta{position:absolute;top:12px;right:12px;width:24px;height:24px;color:var(--ink);z-index:2}
+.produkter .hjarta svg{width:24px;height:24px}
+.produkter .produkt-text{padding:16px 16px 20px;text-align:left;align-items:flex-start;gap:8px;display:flex;flex-direction:column;flex:1}
+.produkter .produkt-text h3{font-size:16px;font-weight:600;letter-spacing:0;line-height:1.3}
+.produkter .produkt-text p{font-size:14px;max-width:none;color:var(--ink);line-height:1.5;margin:0}
+.produkter .produkt-fot{justify-content:flex-start;margin-top:auto;padding-top:16px;width:100%}
+.produkter .produkt-fot .pris{font-size:15px;font-weight:500}
+.karusell-styr{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.karusell-styr .pil{width:44px;height:44px;background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;transition:background .3s var(--ease),color .3s var(--ease)}
+.karusell-styr .pil svg{width:18px;height:18px}
+.karusell-styr .pil:hover{background:var(--ink);color:#fff}
+.karusell-styr .pil[disabled]{opacity:.35;pointer-events:none}
+.produkter .jamfor{margin-top:72px}
+@media (max-width:1060px){.produkter .produkt{flex-basis:calc((100% - 8px)/2)}.produkter .produktrad--4{gap:8px}.produkter .produkt{padding:0}}
+@media (max-width:560px){.produkter .produkt{flex-basis:84%}.produkter .flikar{gap:22px}.produkter .flikar button{font-size:13px}}
