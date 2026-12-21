@@ -32,3 +32,9 @@ prod-<slug>            Wåges egna produktfoton från webbutiken, 1920-varianten
 - uppdrag-entrevard-900.jpg: https://unsplash.com/photos/a-building-that-has-some-lights-on-it-27lV2hbTxTw
 Alla beskurna 3:4 och graderade med samma ffmpeg-kedja som övriga foton. De fyra Higgsfield-bilderna som låg här innan är borttagna ur sajten.
 Skyddsnivå-väljaren visar nu friläggningarna prod-ksv/p9/cpe-diamond.webp på ljus yta i stället för prod-*-scen.jpg.
+
+2026-12-21 Omgång 6, bilder genererade av Isac i Higgsfield (Nano Banana 3, unlimited, 1K) med Wåges egna Visma-foton som referens:
+- Produkter (16 st, prod-*.webp + prod-*-vit.jpg): friläggning av Higgsfields vita studiobild med rembg isnet, kvadrat 900.
+- uppdrag-*-900/1280.jpg: fyra "iPhone-snapshots" (ordningsvakt bakifrån med Wåges OV-väst, väktare med Wåges långärmade skjorta VÄKTARE, skyddsvakt med Ullharen Skyddsvakt-väst från wages.se, entrévärd bakifrån). Graderade med standardkedjan.
+- mosaik-*-1280.jpg: stilleben i mörkt förråd med hans produkter som referens (väst, uniformsjacka + skjortjacka, batong + fängsel, kängor + handskar). Lätt gradering.
+Ersätter stilleben-*.jpg och Unsplash-uppdragsbilderna från 2026-12-21 förmiddag (filerna ligger kvar men används inte).
