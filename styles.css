@@ -901,17 +901,6 @@ body{font-size:15px}
   .skydd .valjare-rubrik{font-size:12px}
 }
 
-/* Om Wåges ljus */
-.om{background:var(--vit)}
-.om .kicker{color:var(--rod)}
-.om .nyckeltal{border-top:1px solid var(--linje-l)}
-.om .nyckeltal div{border-color:var(--linje-l)}
-.om .nyckeltal strong{color:var(--ink)}
-.om .nyckeltal span{color:var(--mute)}
-.om p{color:var(--ink-2)}
-.om h2{color:var(--ink)}
-.om figcaption{color:var(--mute)}
-
 /* footer: ordbilden mindre, mer luft */
 .footer-ord{padding:56px var(--gutter) 32px;margin-bottom:48px}
 .footer-ord img{width:min(100%,720px)}
