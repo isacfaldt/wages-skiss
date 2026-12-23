@@ -906,3 +906,4 @@ body{font-size:15px}
 .footer-ord img{width:min(100%,720px)}
 #uppdrag{padding-bottom:40px}
 #uppdrag .avtal-rad{border-bottom:0;padding-bottom:8px}
+.produkter .produktrad--4[hidden]{display:none}
